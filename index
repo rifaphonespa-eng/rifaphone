@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RifaPhone – ¡Gana un iPhone!</title>
+<meta name="description" content="Compra tu número por $2.000 CLP y participa por un iPhone. Sorteo en vivo el 30 de Junio 2026 por @rifaphone.cl"/>
+<meta property="og:title" content="RifaPhone – ¡Gana un iPhone!"/>
+<meta property="og:description" content="Compra tu número por $2.000 CLP y participa por un iPhone."/>
+<meta name="theme-color" content="#080808"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#C9A84C;--gold-light:#E8C96A;--gold-dark:#A07830;--black:#080808;--card:#161616;--border:#252525;--white:#FAFAFA;--dim:#CCCCCC;--font:'Montserrat',sans-serif;--serif:'Playfair Display',serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#080808}::-webkit-scrollbar-thumb{background:#A07830;border-radius:2px}
+.gt{background:linear-gradient(135deg,#C9A84C,#E8C96A,#A07830,#E8C96A);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s ease infinite}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.4)}50%{box-shadow:0 0 0 16px rgba(201,168,76,0)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:up .6s ease forwards}
+.bg{background:linear-gradient(135deg,#C9A84C,#E8C96A,#A07830);background-size:200%;color:#080808;font-family:var(--font);font-weight:800;letter-spacing:.08em;border:none;border-radius:50px;cursor:pointer;transition:all .3s;animation:pulse 2.5s infinite;text-transform:uppercase}
+.bg:hover{background-position:right center;transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,.4)}
+.bg:disabled{opacity:.4;cursor:not-allowed;animation:none}
+.bgh{background:transparent;color:var(--gold);font-family:var(--font);font-weight:600;border:1px solid var(--gold-dark);border-radius:50px;cursor:pointer;transition:all .3s}
+.bgh:hover{background:rgba(201,168,76,.1);border-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px}
+.cardg{background:var(--card);border:1px solid var(--gold-dark);border-radius:20px;position:relative;overflow:hidden}
+.cardg::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.inp{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;color:var(--white);font-family:var(--font);font-size:14px;transition:all .2s;outline:none;padding:14px 16px}
+.inp:focus{border-color:var(--gold-dark);background:rgba(201,168,76,.05)}
+.inp::placeholder{color:#444}
+.ierr{border-color:#EF4444!important}
+.iok{border-color:#22C55E!important}
+.nb{width:100%;aspect-ratio:1;border-radius:8px;font-family:var(--font);font-size:11px;font-weight:700;border:1px solid;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.nav{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.3);color:#C9A84C}
+.nav:hover{background:rgba(201,168,76,.2);border-color:#C9A84C;transform:scale(1.05)}
+.nse{background:linear-gradient(135deg,#C9A84C,#E8C96A);border-color:#C9A84C;color:#080808;transform:scale(1.05);box-shadow:0 4px 16px rgba(201,168,76,.4)}
+.nocc{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06);color:#333;cursor:not-allowed;text-decoration:line-through}
+.pb{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,#C9A84C,#E8C96A);border-radius:3px;transition:width .5s}
+.nl{color:var(--dim);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.05em;transition:color .2s;text-transform:uppercase}
+.nl:hover{color:var(--gold)}
+.cb{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);border-radius:12px;padding:12px 16px;text-align:center;min-width:60px}
+.bb{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:all .2s;text-align:left;width:100%;color:var(--white);font-family:var(--font)}
+.bb:hover:not(:disabled){border-color:var(--gold-dark);background:rgba(201,168,76,.05)}
+.bb.sel{border-color:var(--gold);background:rgba(201,168,76,.1)}
+.bb:disabled{opacity:.4;cursor:not-allowed}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1a1a1a;border:1px solid var(--gold-dark);color:var(--white);padding:12px 24px;border-radius:50px;font-size:13px;font-weight:600;z-index:9999;animation:up .3s ease;white-space:nowrap;pointer-events:none}
+.wa{position:fixed;bottom:24px;right:24px;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 24px rgba(37,211,102,.4);z-index:998;text-decoration:none;transition:transform .2s}
+.wa:hover{transform:scale(1.1)}
+.sc{background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--gold);padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.stc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+.tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--border);align-items:center;font-size:13px}
+.bg2{background:rgba(34,197,94,.15);color:#22C55E;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700}
+.br2{background:rgba(239,68,68,.15);color:#EF4444;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700}
+section{padding:80px 20px;max-width:900px;margin:0 auto}
+@media(max-width:600px){section{padding:60px 16px}}
+.div{width:48px;height:2px;background:linear-gradient(90deg,#C9A84C,#E8C96A);border-radius:1px;margin:0 auto 32px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useCallback, useRef } = React;
+
+const PRICE = 2000;
+const TOTAL = 400;
+const LIMIT = 50;
+const SORTEO = new Date(2026, 5, 30, 20, 0, 0);
+const PASS = "B0gd@n1997";
+
+const BANKS = {
+  bci1:{name:"Banco BCI · Cuenta 1",icon:"🏦",titular:"Fabianna Imai Vasquez",tipo:"Cuenta Vista",cuenta:"65338707",rut:"19.471.149-2",email:"fabianavasquez.1314@gmail.com",color:"#003DA6"},
+  bci2:{name:"Banco BCI · Cuenta 2",icon:"🏦",titular:"Fabianna Imai Vasquez",tipo:"Cuenta Vista",cuenta:"56694261",rut:"19.471.149-2",email:"fabianavasquez.1314@gmail.com",color:"#0050CC"},
+  bci3:{name:"Banco BCI · Cuenta 3",icon:"🏦",titular:"Daviu Antonio Ugalde",tipo:"Cuenta Corriente",cuenta:"50246445",rut:"19.772.755-1",email:"DAVIU97@HOTMAIL.COM",color:"#0066FF"},
+  mercadopago:{name:"Mercado Pago",icon:"💳",titular:"Fabianna Imai Vásquez Montenegro",tipo:"Cuenta Vista",cuenta:"1068982411",rut:"19.471.149-2",email:"fabianavasquez.1314@gmail.com",color:"#009EE3"},
+  tenpo:{name:"Tenpo",icon:"🟣",titular:"Fabianna Imai Vasquez Montenegro",tipo:"Cuenta Vista",cuenta:"111119471149",rut:"19.471.149-2",email:"fabianavasquez.1314@gmail.com",color:"#7C3AED"},
+  ripley:{name:"Banco Ripley",icon:"🏛️",titular:"Fabianna Imai Vasquez Montenegro",tipo:"Cuenta Corriente",cuenta:"4015961598",rut:"19.471.149-2",email:"fabianavasquez1314@gmail.com",color:"#C8102E"},
+  bancoestado:{name:"Cuenta RUT BancoEstado",icon:"🟡",titular:"Fabianna Imai Vásquez",tipo:"Cuenta Vista (RUT)",cuenta:"19.471.149-2",rut:"19.471.149-2",email:"Fabianavasquez.1314@gmail.com",color:"#FFD700"},
+};
+
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch{return def;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+
+function validateRUT(rut){
+  if(!rut)return false;
+  const c=rut.replace(/[.\-]/g,"").toUpperCase();
+  if(c.length<8)return false;
+  const body=c.slice(0,-1),dv=c.slice(-1);
+  let sum=0,mul=2;
+  for(let i=body.length-1;i>=0;i--){sum+=parseInt(body[i])*mul;mul=mul===7?2:mul+1;}
+  const exp=11-(sum%11);
+  return(exp===11?"0":exp===10?"K":String(exp))===dv;
+}
+function formatRUT(v){
+  const c=v.replace(/[^0-9kK]/g,"").toUpperCase();
+  if(c.length<=1)return c;
+  return c.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,".")+"-"+c.slice(-1);
+}
+function calcAge(dob){
+  const t=new Date(),b=new Date(dob);
+  let a=t.getFullYear()-b.getFullYear();
+  const m=t.getMonth()-b.getMonth();
+  if(m<0||(m===0&&t.getDate()<b.getDate()))a--;
+  return a;
+}
+function genID(){return "RP-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();}
+
+function useCountdown(target){
+  const [t,setT]=useState({d:0,h:0,m:0,s:0});
+  useEffect(()=>{
+    const calc=()=>{const diff=target.getTime()-Date.now();if(diff<=0)return{d:0,h:0,m:0,s:0};return{d:Math.floor(diff/86400000),h:Math.floor((diff%86400000)/3600000),m:Math.floor((diff%3600000)/60000),s:Math.floor((diff%60000)/1000)};};
+    setT(calc());const id=setInterval(()=>setT(calc()),1000);return()=>clearInterval(id);
+  },[]);
+  return t;
+}
+
+function Toast({msg,onClose}){useEffect(()=>{const t=setTimeout(onClose,2800);return()=>clearTimeout(t);},[]);return <div className="toast">{msg}</div>;}
+
+function Navbar({onAdmin}){
+  return(
+    <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:100,background:"rgba(8,8,8,0.92)",backdropFilter:"blur(20px)",borderBottom:"1px solid #1a1a1a",padding:"0 20px"}}>
+      <div style={{maxWidth:900,margin:"0 auto",height:64,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+        <div style={{display:"flex",alignItems:"center",gap:8}}>
+          <div style={{width:34,height:34,borderRadius:8,background:"linear-gradient(135deg,#C9A84C,#E8C96A)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,fontWeight:900,color:"#080808"}}>R</div>
+          <span style={{fontFamily:"var(--serif)",fontSize:20,fontWeight:900}}><span className="gt">Rifa</span><span style={{color:"#fff"}}>Phone</span></span>
+        </div>
+        <div style={{display:"flex",alignItems:"center",gap:12}}>
+          <a href="https://instagram.com/rifaphone.cl" target="_blank" className="nl" style={{color:"#E1306C",fontSize:12}}>@rifaphone.cl</a>
+          <button className="bgh" onClick={onAdmin} style={{padding:"8px 14px",fontSize:11}}>Admin</button>
+          <a href="#numeros"><button className="bg" style={{padding:"10px 18px",fontSize:12}}>Comprar</button></a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+function Hero({time}){
+  return(
+    <section id="inicio" style={{paddingTop:140,paddingBottom:60,textAlign:"center",position:"relative"}}>
+      <div style={{position:"absolute",top:"20%",left:"50%",transform:"translateX(-50%)",width:400,height:400,borderRadius:"50%",background:"radial-gradient(circle,rgba(201,168,76,.08) 0%,transparent 70%)",pointerEvents:"none"}}/>
+      <div className="fu" style={{animationDelay:".1s"}}>
+        <a href="https://instagram.com/rifaphone.cl" target="_blank" style={{textDecoration:"none"}}>
+          <span style={{display:"inline-block",background:"rgba(201,168,76,.12)",border:"1px solid rgba(201,168,76,.3)",color:"#C9A84C",fontSize:11,fontWeight:700,letterSpacing:".12em",padding:"6px 16px",borderRadius:50,marginBottom:28,textTransform:"uppercase"}}>
+            🏆 Sorteo en vivo · 30 de Junio 2026 · <span style={{color:"#E1306C"}}>@rifaphone.cl</span>
+          </span>
+        </a>
+      </div>
+      <h1 className="fu" style={{animationDelay:".2s",fontFamily:"var(--serif)",fontSize:"clamp(34px,7vw,68px)",fontWeight:900,lineHeight:1.1,marginBottom:24}}>
+        <span style={{color:"#fff"}}>¡Estás a un paso<br/>de ganar tu </span><span className="gt">iPhone!</span>
+      </h1>
+      <p className="fu" style={{animationDelay:".3s",color:"#999",fontSize:"clamp(14px,2.5vw,17px)",maxWidth:460,margin:"0 auto 40px",lineHeight:1.7}}>
+        Compra tu número por solo <strong style={{color:"#C9A84C"}}>$2.000 CLP</strong> y participa por el próximo iPhone. Seguro, simple y transparente.
+      </p>
+      <div className="fu" style={{animationDelay:".4s",marginBottom:40}}>
+        <div style={{display:"inline-block",animation:"float 4s ease-in-out infinite",filter:"drop-shadow(0 24px 48px rgba(201,168,76,.2))"}}>
+          <div style={{width:130,height:260,borderRadius:30,background:"linear-gradient(160deg,#1c1c1e,#2c2c2e,#1c1c1e)",border:"2px solid #3a3a3c",margin:"0 auto",position:"relative",boxShadow:"0 32px 64px rgba(0,0,0,.6)",overflow:"hidden"}}>
+            <div style={{position:"absolute",top:6,left:6,right:6,bottom:6,borderRadius:26,background:"linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>
+              <div style={{fontSize:36,marginBottom:6}}>📱</div>
+              <div style={{fontSize:9,color:"#C9A84C",fontWeight:700,letterSpacing:".1em"}}>iPhone</div>
+            </div>
+            <div style={{position:"absolute",top:8,left:"50%",transform:"translateX(-50%)",width:46,height:13,background:"#1c1c1e",borderRadius:7,zIndex:2}}/>
+          </div>
+          <div style={{fontSize:10,color:"#666",marginTop:10,letterSpacing:".1em"}}>iPhone · Premio del sorteo</div>
+        </div>
+      </div>
+      <a href="#numeros" className="fu" style={{animationDelay:".5s",textDecoration:"none"}}>
+        <button className="bg" style={{fontSize:15,padding:"16px 44px"}}>🔥 Quiero Participar</button>
+      </a>
+      <div className="fu" style={{animationDelay:".6s",marginTop:48}}>
+        <p style={{color:"#666",fontSize:11,marginBottom:14,letterSpacing:".1em",textTransform:"uppercase"}}>⏳ Tiempo restante para el sorteo</p>
+        <div style={{display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap"}}>
+          {[["Días",time.d],["Horas",time.h],["Min",time.m],["Seg",time.s]].map(([l,v])=>(
+            <div key={l} className="cb">
+              <div style={{fontSize:26,fontWeight:900,color:"#C9A84C",lineHeight:1}}>{String(v??0).padStart(2,"0")}</div>
+              <div style={{fontSize:9,color:"#666",marginTop:4,textTransform:"uppercase",letterSpacing:".1em"}}>{l}</div>
+            </div>
+          ))}
+        </div>
+        <p style={{color:"#555",fontSize:12,marginTop:14}}>
+          Sorteo en vivo el <strong style={{color:"#C9A84C"}}>30 de Junio 2026</strong> por{" "}
+          <a href="https://instagram.com/rifaphone.cl" target="_blank" style={{color:"#E1306C",textDecoration:"none",fontWeight:700}}>@rifaphone.cl</a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Progress({count}){
+  const pct=Math.round((count/TOTAL)*100);
+  return(
+    <div style={{maxWidth:900,margin:"0 auto",padding:"0 20px 40px"}}>
+      <div className="cardg" style={{padding:24}}>
+        <div style={{display:"flex",justifyContent:"space-between",marginBottom:12}}>
+          <span style={{fontSize:14,fontWeight:600,color:"#ccc"}}>Números vendidos</span>
+          <span style={{fontSize:14,fontWeight:800,color:"#C9A84C"}}>{pct}% completado</span>
+        </div>
+        <div className="pb"><div className="pf" style={{width:`${pct}%`}}/></div>
+        <div style={{display:"flex",justifyContent:"space-between",marginTop:10}}>
+          <span style={{fontSize:12,color:"#666"}}>{count} vendidos</span>
+          <span style={{fontSize:12,color:"#666"}}>{TOTAL-count} disponibles</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HowItWorks(){
+  const steps=[
+    {icon:"🔢",t:"Elige tus números",d:"Selecciona uno o varios del 001 al 400."},
+    {icon:"📋",t:"Llena el formulario",d:"Ingresa tus datos. Todo 100% seguro."},
+    {icon:"💳",t:"Realiza el pago",d:"Transfiere y sube el comprobante."},
+    {icon:"🏆",t:"¡Gana tu iPhone!",d:"Sorteo en vivo por Instagram."},
+  ];
+  return(
+    <section id="como-funciona">
+      <div style={{textAlign:"center",marginBottom:48}}>
+        <p style={{color:"#C9A84C",fontSize:11,fontWeight:700,letterSpacing:".2em",textTransform:"uppercase",marginBottom:12}}>Proceso</p>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(26px,5vw,42px)",fontWeight:900}}>¿Cómo <span className="gt">funciona?</span></h2>
+        <div className="div" style={{marginTop:20}}/>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:14}}>
+        {steps.map((s,i)=>(
+          <div key={i} className="card" style={{padding:22}}>
+            <div style={{fontSize:32,marginBottom:14}}>{s.icon}</div>
+            <h3 style={{fontSize:14,fontWeight:700,marginBottom:8}}>{s.t}</h3>
+            <p style={{fontSize:12,color:"#777",lineHeight:1.6}}>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Numbers({occupied,selected,onToggle}){
+  const [filter,setFilter]=useState("all");
+  const nums=Array.from({length:TOTAL},(_,i)=>i+1);
+  const filtered=nums.filter(n=>filter==="available"?(!occupied.has(n)&&!selected.has(n)):filter==="selected"?selected.has(n):true);
+  return(
+    <section id="numeros">
+      <div style={{textAlign:"center",marginBottom:40}}>
+        <p style={{color:"#C9A84C",fontSize:11,fontWeight:700,letterSpacing:".2em",textTransform:"uppercase",marginBottom:12}}>Paso 1</p>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(26px,5vw,42px)",fontWeight:900}}>Elige tus <span className="gt">números</span></h2>
+        <div className="div" style={{marginTop:20}}/>
+      </div>
+      <div style={{display:"flex",gap:10,marginBottom:20,flexWrap:"wrap",justifyContent:"center"}}>
+        {[["all","Todos"],["available","Disponibles"],["selected","Seleccionados"]].map(([v,l])=>(
+          <button key={v} onClick={()=>setFilter(v)} style={{background:filter===v?"rgba(201,168,76,.15)":"transparent",border:`1px solid ${filter===v?"#C9A84C":"#333"}`,color:filter===v?"#C9A84C":"#777",padding:"7px 18px",borderRadius:50,fontSize:12,fontWeight:600,cursor:"pointer",fontFamily:"var(--font)",transition:"all .2s"}}>{l}</button>
+        ))}
+      </div>
+      <div style={{display:"flex",gap:16,marginBottom:18,justifyContent:"center",flexWrap:"wrap"}}>
+        {[["#C9A84C","Disponible"],["#22C55E","Seleccionado"],["#333","Ocupado"]].map(([c,l])=>(
+          <div key={l} style={{display:"flex",alignItems:"center",gap:6}}>
+            <div style={{width:11,height:11,borderRadius:3,background:c}}/>
+            <span style={{fontSize:11,color:"#777"}}>{l}</span>
+          </div>
+        ))}
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(44px,1fr))",gap:5,marginBottom:28}}>
+        {filtered.map(n=>{
+          const occ=occupied.has(n),sel=selected.has(n);
+          return <button key={n} className={`nb ${occ?"nocc":sel?"nse":"nav"}`} onClick={()=>!occ&&onToggle(n)} disabled={occ}>{String(n).padStart(3,"0")}</button>;
+        })}
+      </div>
+      {selected.size>0&&(
+        <div className="cardg" style={{padding:20}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
+            <div>
+              <p style={{fontSize:12,color:"#999",marginBottom:4}}>Números seleccionados</p>
+              <p style={{fontSize:12,color:"#C9A84C",fontWeight:600}}>{[...selected].sort((a,b)=>a-b).map(n=>String(n).padStart(3,"0")).join(", ")}</p>
+            </div>
+            <div style={{textAlign:"right"}}>
+              <p style={{fontSize:12,color:"#999",marginBottom:4}}>Total a pagar</p>
+              <p style={{fontSize:26,fontWeight:900,color:"#C9A84C"}}>${(selected.size*PRICE).toLocaleString("es-CL")} CLP</p>
+              <p style={{fontSize:11,color:"#666"}}>{selected.size} {selected.size===1?"número":"números"} × $2.000</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Form({data,setData,errors}){
+  const ch=e=>{const{name,value}=e.target;setData(p=>({...p,[name]:name==="rut"?formatRUT(value):value}));};
+  const fields=[
+    {name:"nombre",label:"Nombre completo",type:"text",ph:"Juan Pérez González",req:true},
+    {name:"rut",label:"RUT",type:"text",ph:"12.345.678-9",req:true},
+    {name:"dob",label:"Fecha de nacimiento",type:"date",req:true},
+    {name:"email",label:"Correo electrónico",type:"email",ph:"juan@email.com",req:true},
+    {name:"email2",label:"Confirmar correo",type:"email",ph:"juan@email.com",req:true},
+    {name:"phone",label:"Teléfono",type:"tel",ph:"+56 9 1234 5678",req:true},
+    {name:"phone2",label:"Confirmar teléfono",type:"tel",ph:"+56 9 1234 5678",req:true},
+    {name:"instagram",label:"Instagram (opcional)",type:"text",ph:"@usuario",req:false},
+  ];
+  return(
+    <section id="formulario">
+      <div style={{textAlign:"center",marginBottom:40}}>
+        <p style={{color:"#C9A84C",fontSize:11,fontWeight:700,letterSpacing:".2em",textTransform:"uppercase",marginBottom:12}}>Paso 2</p>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(26px,5vw,42px)",fontWeight:900}}>Tus <span className="gt">datos</span></h2>
+        <div className="div" style={{marginTop:20}}/>
+      </div>
+      <div className="card" style={{padding:24}}>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:18}}>
+          {fields.map(f=>(
+            <div key={f.name}>
+              <label style={{fontSize:11,fontWeight:600,color:"#aaa",marginBottom:8,display:"block",letterSpacing:".05em",textTransform:"uppercase"}}>{f.label} {f.req&&<span style={{color:"#C9A84C"}}>*</span>}</label>
+              <input className={`inp ${errors[f.name]?"ierr":data[f.name]&&!errors[f.name]?"iok":""}`} type={f.type} name={f.name} value={data[f.name]||""} onChange={ch} placeholder={f.ph} max={f.type==="date"?new Date().toISOString().split("T")[0]:undefined}/>
+              {errors[f.name]&&<p style={{fontSize:11,color:"#EF4444",marginTop:5}}>⚠ {errors[f.name]}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Payment({selected,bankTransfers,selectedBank,setSelectedBank}){
+  const total=selected.size*PRICE;
+  const [copied,setCopied]=useState(false);
+  const copy=()=>{
+    if(!selectedBank)return;
+    const b=BANKS[selectedBank];
+    navigator.clipboard.writeText(`Banco: ${b.name}\nTitular: ${b.titular}\nTipo: ${b.tipo}\nCuenta: ${b.cuenta}\nRUT: ${b.rut}\nCorreo: ${b.email}\nMonto: $${total.toLocaleString("es-CL")} CLP`).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),2000);});
+  };
+  return(
+    <section id="pago">
+      <div style={{textAlign:"center",marginBottom:40}}>
+        <p style={{color:"#C9A84C",fontSize:11,fontWeight:700,letterSpacing:".2em",textTransform:"uppercase",marginBottom:12}}>Paso 3</p>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(26px,5vw,42px)",fontWeight:900}}>Método de <span className="gt">pago</span></h2>
+        <div className="div" style={{marginTop:20}}/>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:10,marginBottom:24}}>
+        {Object.entries(BANKS).map(([key,bank])=>{
+          const cnt=bankTransfers[key]||0,lim=cnt>=LIMIT,sel=selectedBank===key;
+          return(
+            <button key={key} className={`bb ${sel?"sel":""}`} onClick={()=>!lim&&setSelectedBank(key)} disabled={lim}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:8}}>
+                <span style={{fontSize:22}}>{bank.icon}</span>
+                {lim?<span className="br2" style={{fontSize:10}}>Límite</span>:<span style={{fontSize:10,color:"#555"}}>{LIMIT-cnt} disp.</span>}
+              </div>
+              <div style={{fontSize:13,fontWeight:700,marginBottom:4}}>{bank.name}</div>
+              <div style={{height:3,borderRadius:2,background:"#1a1a1a",overflow:"hidden"}}>
+                <div style={{height:"100%",width:`${(cnt/LIMIT)*100}%`,background:lim?"#EF4444":bank.color,borderRadius:2}}/>
+              </div>
+              <div style={{fontSize:10,color:"#555",marginTop:4}}>{cnt}/{LIMIT} transferencias</div>
+            </button>
+          );
+        })}
+      </div>
+      {selectedBank&&(
+        <div className="cardg" style={{padding:24}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18}}>
+            <h3 style={{fontSize:15,fontWeight:700}}>Datos de transferencia</h3>
+            <button onClick={copy} className="bgh" style={{padding:"7px 14px",fontSize:11}}>{copied?"✓ Copiado":"Copiar datos"}</button>
+          </div>
+          {[["Banco",BANKS[selectedBank].name],["Titular",BANKS[selectedBank].titular],["Tipo",BANKS[selectedBank].tipo],["N° cuenta",BANKS[selectedBank].cuenta],["RUT",BANKS[selectedBank].rut],["Correo",BANKS[selectedBank].email],["Monto",`$${total.toLocaleString("es-CL")} CLP`]].map(([k,v])=>(
+            <div key={k} style={{display:"flex",justifyContent:"space-between",padding:"9px 0",borderBottom:"1px solid #1e1e1e",flexWrap:"wrap",gap:6}}>
+              <span style={{fontSize:12,color:"#666"}}>{k}</span>
+              <span style={{fontSize:12,fontWeight:600,color:k==="Monto"?"#C9A84C":"#fff"}}>{v}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Voucher({file,setFile}){
+  const ref=useRef();
+  const hf=f=>{if(!f)return;if(!["image/jpeg","image/png","image/webp","application/pdf"].includes(f.type))return;setFile(f);};
+  return(
+    <section id="comprobante">
+      <div style={{textAlign:"center",marginBottom:40}}>
+        <p style={{color:"#C9A84C",fontSize:11,fontWeight:700,letterSpacing:".2em",textTransform:"uppercase",marginBottom:12}}>Paso 4</p>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(26px,5vw,42px)",fontWeight:900}}>Sube tu <span className="gt">comprobante</span></h2>
+        <div className="div" style={{marginTop:20}}/>
+      </div>
+      <div className="card" onClick={()=>ref.current?.click()} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();hf(e.dataTransfer.files[0]);}} style={{padding:44,textAlign:"center",cursor:"pointer",border:`2px dashed ${file?"#C9A84C":"#333"}`,transition:"border-color .2s"}}>
+        <input ref={ref} type="file" accept="image/*,.pdf" style={{display:"none"}} onChange={e=>hf(e.target.files[0])}/>
+        {file?(
+          <div>
+            <div style={{fontSize:44,marginBottom:10}}>{file.type==="application/pdf"?"📄":"🖼️"}</div>
+            <p style={{color:"#C9A84C",fontWeight:700,marginBottom:4}}>{file.name}</p>
+            <p style={{color:"#666",fontSize:12}}>{(file.size/1024).toFixed(0)} KB</p>
+            {file.type.startsWith("image/")&&<img src={URL.createObjectURL(file)} alt="preview" style={{maxWidth:"100%",maxHeight:180,borderRadius:10,marginTop:14,objectFit:"contain"}}/>}
+            <p style={{color:"#555",fontSize:11,marginTop:10}}>Toca para cambiar</p>
+          </div>
+        ):(
+          <div>
+            <div style={{fontSize:44,marginBottom:14}}>📎</div>
+            <p style={{fontWeight:700,marginBottom:6}}>Arrastra tu comprobante aquí</p>
+            <p style={{color:"#666",fontSize:13}}>o toca para buscar</p>
+            <p style={{color:"#444",fontSize:11,marginTop:10}}>JPG, PNG o PDF · Máx. 10MB</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Confirm({accepted,setAccepted,onSubmit,loading}){
+  return(
+    <section style={{paddingBottom:120}}>
+      <div className="cardg" style={{padding:28}}>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:26,fontWeight:900,marginBottom:22,textAlign:"center"}}>Confirmar <span className="gt">participación</span></h2>
+        <div onClick={()=>setAccepted(!accepted)} style={{display:"flex",alignItems:"flex-start",gap:12,marginBottom:28,cursor:"pointer",userSelect:"none"}}>
+          <div style={{width:22,height:22,borderRadius:6,border:`2px solid ${accepted?"#C9A84C":"#444"}`,background:accepted?"#C9A84C":"transparent",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:2,transition:"all .2s"}}>
+            {accepted&&<span style={{color:"#080808",fontSize:13,fontWeight:900}}>✓</span>}
+          </div>
+          <p style={{fontSize:13,color:"#bbb",lineHeight:1.6}}>He leído y acepto los <a href="#bases" style={{color:"#C9A84C"}}>términos y condiciones</a> de RifaPhone. Confirmo ser mayor de 18 años.</p>
+        </div>
+        <button className="bg" onClick={onSubmit} disabled={!accepted||loading} style={{width:"100%",fontSize:15,padding:"16px",opacity:accepted?1:.4,cursor:accepted?"pointer":"not-allowed"}}>
+          {loading?"⏳ Procesando...":"✅ CONFIRMAR PARTICIPACIÓN"}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function Success({id,numbers,onReset}){
+  return(
+    <div style={{minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",padding:20,textAlign:"center"}}>
+      <div style={{maxWidth:460}}>
+        <div style={{fontSize:72,marginBottom:20,animation:"float 3s ease-in-out infinite"}}>🏆</div>
+        <h1 style={{fontFamily:"var(--serif)",fontSize:36,fontWeight:900,marginBottom:14}}>¡<span className="gt">Participación</span> registrada!</h1>
+        <p style={{color:"#999",fontSize:15,lineHeight:1.7,marginBottom:28}}>Hemos recibido tu comprobante. Una vez verificado el pago, tus números quedarán confirmados.</p>
+        <div className="cardg" style={{padding:22,marginBottom:28}}>
+          <p style={{fontSize:11,color:"#666",marginBottom:6,textTransform:"uppercase",letterSpacing:".1em"}}>ID de participación</p>
+          <p style={{fontSize:20,fontWeight:900,color:"#C9A84C",letterSpacing:".05em",fontFamily:"monospace"}}>{id}</p>
+          <div style={{borderTop:"1px solid #1e1e1e",marginTop:14,paddingTop:14}}>
+            <p style={{fontSize:11,color:"#666",marginBottom:6}}>Números reservados</p>
+            <p style={{fontSize:13,fontWeight:600}}>{[...numbers].sort((a,b)=>a-b).map(n=>String(n).padStart(3,"0")).join(", ")}</p>
+          </div>
+        </div>
+        <p style={{color:"#666",fontSize:12,marginBottom:20}}>¡Mucha suerte! Síguenos en <a href="https://instagram.com/rifaphone.cl" target="_blank" style={{color:"#E1306C"}}>@rifaphone.cl</a> 🍀</p>
+        <button className="bg" onClick={onReset} style={{padding:"13px 30px",fontSize:13}}>Volver al inicio</button>
+      </div>
+    </div>
+  );
+}
+
+function Bases(){
+  return(
+    <section id="bases" style={{paddingBottom:80}}>
+      <div style={{textAlign:"center",marginBottom:40}}>
+        <p style={{color:"#C9A84C",fontSize:11,fontWeight:700,letterSpacing:".2em",textTransform:"uppercase",marginBottom:12}}>Legal</p>
+        <h2 style={{fontFamily:"var(--serif)",fontSize:"clamp(26px,5vw,42px)",fontWeight:900}}>Bases <span className="gt">legales</span></h2>
+        <div className="div" style={{marginTop:20}}/>
+      </div>
+      <div className="card" style={{padding:28}}>
+        {[
+          ["1. Elegibilidad","Podrán participar personas naturales mayores de 18 años residentes en Chile, con RUT válido."],
+          ["2. Precio","El valor de cada número es de $2.000 CLP. No existe límite de números por participante."],
+          ["3. Verificación","RifaPhone verificará cada comprobante. Los números se confirman solo tras verificar el pago."],
+          ["4. Sorteo","El sorteo se realizará en vivo en Instagram @rifaphone.cl el 30 de Junio 2026."],
+          ["5. Premio","El premio es un iPhone según el modelo anunciado. No es canjeable por dinero."],
+          ["6. Privacidad","Los datos personales son confidenciales y se usan solo para gestionar la participación."],
+          ["7. Límite por banco","Cada método de pago tiene un límite de 50 transferencias. Se desactiva al alcanzarlo."],
+        ].map(([t,d],i)=>(
+          <div key={i} style={{paddingBottom:18,marginBottom:18,borderBottom:i<6?"1px solid #1a1a1a":"none"}}>
+            <h4 style={{fontSize:13,fontWeight:700,color:"#C9A84C",marginBottom:6}}>{t}</h4>
+            <p style={{fontSize:12,color:"#888",lineHeight:1.7}}>{d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Admin({participants,bankTransfers,onApprove,onReject,onResetBank,onClose}){
+  const [tab,setTab]=useState("p");
+  const [winner,setWinner]=useState(null);
+  const stats=[
+    {l:"Participantes",v:participants.length,icon:"👥"},
+    {l:"Números vendidos",v:participants.reduce((a,p)=>a+p.numbers.length,0),icon:"🔢"},
+    {l:"Ingresos est.",v:`$${(participants.reduce((a,p)=>a+p.numbers.length,0)*2000).toLocaleString("es-CL")}`,icon:"💰"},
+    {l:"Pendientes",v:participants.filter(p=>p.status==="pending").length,icon:"⏳"},
+  ];
+  const pick=()=>{
+    const ap=participants.filter(p=>p.status==="approved");
+    if(!ap.length)return;
+    const all=ap.flatMap(p=>p.numbers.map(n=>({n,p})));
+    setWinner(all[Math.floor(Math.random()*all.length)]);
+  };
+  const csv=()=>{
+    const rows=[["ID","Nombre","RUT","Email","Teléfono","Instagram","Números","Total","Estado","Banco"]];
+    participants.forEach(p=>rows.push([p.id,p.nombre,p.rut,p.email,p.phone,p.instagram||"",p.numbers.join(";"),`$${p.numbers.length*2000}`,p.status,BANKS[p.bank]?.name||p.bank]));
+    const blob=new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rifaphone-participantes.csv";a.click();
+  };
+  return(
+    <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.97)",zIndex:9999,overflowY:"auto",padding:20}}>
+      <div style={{maxWidth:960,margin:"0 auto"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:28,paddingTop:16}}>
+          <div>
+            <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:4}}>
+              <span style={{fontFamily:"var(--serif)",fontSize:26,fontWeight:900}}>Panel <span className="gt">Admin</span></span>
+              <span className="sc">Privado</span>
+            </div>
+            <p style={{color:"#555",fontSize:12}}>RifaPhone · Administración</p>
+          </div>
+          <button className="bgh" onClick={onClose} style={{padding:"9px 18px",fontSize:12}}>✕ Cerrar</button>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:10,marginBottom:24}}>
+          {stats.map((s,i)=>(
+            <div key={i} className="stc">
+              <div style={{fontSize:22,marginBottom:6}}>{s.icon}</div>
+              <div style={{fontSize:20,fontWeight:900,color:"#C9A84C"}}>{s.v}</div>
+              <div style={{fontSize:11,color:"#666",marginTop:3}}>{s.l}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{display:"flex",gap:8,marginBottom:20,flexWrap:"wrap"}}>
+          {[["p","Participantes"],["b","Bancos"],["w","Sorteo"]].map(([id,l])=>(
+            <button key={id} onClick={()=>setTab(id)} style={{background:tab===id?"rgba(201,168,76,.15)":"transparent",border:`1px solid ${tab===id?"#C9A84C":"#333"}`,color:tab===id?"#C9A84C":"#777",padding:"9px 18px",borderRadius:50,fontSize:12,fontWeight:600,cursor:"pointer",fontFamily:"var(--font)"}}>{l}</button>
+          ))}
+          <button className="bgh" onClick={csv} style={{padding:"9px 18px",fontSize:12,marginLeft:"auto"}}>⬇ Exportar CSV</button>
+        </div>
+        {tab==="p"&&(
+          <div className="card" style={{overflow:"hidden"}}>
+            {participants.length===0?(
+              <div style={{padding:40,textAlign:"center",color:"#555"}}><div style={{fontSize:36,marginBottom:10}}>📭</div><p>Sin participantes aún</p></div>
+            ):(
+              <>
+                <div className="tr" style={{gridTemplateColumns:"2fr 1.5fr 1fr 1fr 1fr",background:"#0e0e0e"}}>
+                  {["Participante","Números","Total","Banco","Acciones"].map(h=><span key={h} style={{fontSize:10,color:"#555",fontWeight:700,textTransform:"uppercase"}}>{h}</span>)}
+                </div>
+                {participants.map(p=>(
+                  <div key={p.id} className="tr" style={{gridTemplateColumns:"2fr 1.5fr 1fr 1fr 1fr"}}>
+                    <div><p style={{fontWeight:600,fontSize:13}}>{p.nombre}</p><p style={{fontSize:10,color:"#555"}}>{p.email}</p><p style={{fontSize:9,color:"#444",fontFamily:"monospace"}}>{p.id}</p></div>
+                    <div style={{fontSize:11,color:"#C9A84C"}}>{p.numbers.map(n=>String(n).padStart(3,"0")).join(", ")}</div>
+                    <div style={{fontSize:13,fontWeight:700}}>${(p.numbers.length*2000).toLocaleString("es-CL")}</div>
+                    <div style={{fontSize:11,color:"#777"}}>{BANKS[p.bank]?.name||p.bank}</div>
+                    <div style={{display:"flex",gap:5,flexWrap:"wrap"}}>
+                      {p.status==="pending"&&<><button onClick={()=>onApprove(p.id)} style={{background:"rgba(34,197,94,.15)",border:"1px solid #22C55E",color:"#22C55E",padding:"3px 8px",borderRadius:6,fontSize:10,cursor:"pointer",fontFamily:"var(--font)",fontWeight:600}}>✓</button><button onClick={()=>onReject(p.id)} style={{background:"rgba(239,68,68,.15)",border:"1px solid #EF4444",color:"#EF4444",padding:"3px 8px",borderRadius:6,fontSize:10,cursor:"pointer",fontFamily:"var(--font)",fontWeight:600}}>✕</button></>}
+                      {p.status==="approved"&&<span className="bg2">OK</span>}
+                      {p.status==="rejected"&&<span className="br2">Rech.</span>}
+                    </div>
+                  </div>
+                ))}
+              </>
+            )}
+          </div>
+        )}
+        {tab==="b"&&(
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:14}}>
+            {Object.entries(BANKS).map(([key,bank])=>{
+              const cnt=bankTransfers[key]||0,lim=cnt>=LIMIT;
+              return(
+                <div key={key} className="card" style={{padding:22}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+                    <span style={{fontSize:28}}>{bank.icon}</span>
+                    {lim?<span className="br2">Limitado</span>:<span className="bg2">Activo</span>}
+                  </div>
+                  <h3 style={{fontSize:13,fontWeight:700,marginBottom:4}}>{bank.name}</h3>
+                  <div style={{fontSize:26,fontWeight:900,color:lim?"#EF4444":"#C9A84C",marginBottom:8}}>{cnt}<span style={{fontSize:14,color:"#555"}}>/{LIMIT}</span></div>
+                  <div className="pb" style={{marginBottom:10}}><div style={{height:"100%",width:`${(cnt/LIMIT)*100}%`,background:lim?"#EF4444":bank.color,borderRadius:3}}/></div>
+                  <button onClick={()=>onResetBank(key)} className="bgh" style={{width:"100%",padding:"9px",fontSize:11}}>↺ Reiniciar</button>
+                </div>
+              );
+            })}
+          </div>
+        )}
+        {tab==="w"&&(
+          <div className="cardg" style={{padding:44,textAlign:"center"}}>
+            <h2 style={{fontFamily:"var(--serif)",fontSize:28,fontWeight:900,marginBottom:14}}>Seleccionar <span className="gt">Ganador</span></h2>
+            <p style={{color:"#777",fontSize:13,marginBottom:28}}>Solo participantes con pago aprobado participan.</p>
+            {winner&&(
+              <div style={{marginBottom:28}}>
+                <div style={{fontSize:52,marginBottom:14}}>🎉</div>
+                <div style={{fontSize:44,fontWeight:900,color:"#C9A84C",fontFamily:"var(--serif)"}}>#{String(winner.n).padStart(3,"0")}</div>
+                <h3 style={{fontSize:22,fontWeight:800,marginBottom:6,marginTop:10}}>{winner.p.nombre}</h3>
+                <p style={{color:"#777",fontSize:13}}>{winner.p.email} · {winner.p.phone}</p>
+              </div>
+            )}
+            <button className="bg" onClick={pick} style={{fontSize:15,padding:"16px 44px"}}>🎲 Sortear Ganador</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function App(){
+  const [page,setPage]=useState("home");
+  const [selected,setSelected]=useState(new Set());
+  const [occupied,setOccupied]=useState(()=>new Set(load("rifa_occupied",[])));
+  const [formData,setFormData]=useState({});
+  const [formErrors,setFormErrors]=useState({});
+  const [selectedBank,setSelectedBank]=useState(null);
+  const [voucherFile,setVoucherFile]=useState(null);
+  const [accepted,setAccepted]=useState(false);
+  const [loading,setLoading]=useState(false);
+  const [participants,setParticipantsRaw]=useState(()=>load("rifa_participants",[]));
+  const [bankTransfers,setBankTransfersRaw]=useState(()=>load("rifa_banks",{bci1:0,bci2:0,bci3:0,mercadopago:0,tenpo:0,ripley:0,bancoestado:0}));
+  const [successID,setSuccessID]=useState(null);
+  const [toast,setToast]=useState(null);
+  const [showAdmin,setShowAdmin]=useState(false);
+  const [adminPwd,setAdminPwd]=useState("");
+  const [adminAuth,setAdminAuth]=useState(false);
+  const [showAdminLogin,setShowAdminLogin]=useState(false);
+  const time=useCountdown(SORTEO);
+  const showToast=useCallback(msg=>setToast(msg),[]);
+  const toggleNumber=useCallback(n=>setSelected(prev=>{const nx=new Set(prev);nx.has(n)?nx.delete(n):nx.add(n);return nx;}),[]);
+
+  const setParticipants=(upd)=>{setParticipantsRaw(prev=>{const nx=typeof upd==="function"?upd(prev):upd;save("rifa_participants",nx);return nx;});};
+  const setBankTransfers=(upd)=>{setBankTransfersRaw(prev=>{const nx=typeof upd==="function"?upd(prev):upd;save("rifa_banks",nx);return nx;});};
+  const setOccupiedSave=(upd)=>{setOccupied(prev=>{const nx=typeof upd==="function"?upd(prev):upd;save("rifa_occupied",[...nx]);return nx;});};
+
+  const validate=()=>{
+    const e={};
+    if(!formData.nombre?.trim())e.nombre="Nombre requerido";
+    if(!validateRUT(formData.rut||""))e.rut="RUT inválido";
+    if(!formData.dob)e.dob="Fecha requerida";
+    else if(calcAge(formData.dob)<18)e.dob="Debes ser mayor de 18 años";
+    if(!formData.email?.includes("@"))e.email="Email inválido";
+    if(formData.email!==formData.email2)e.email2="Los correos no coinciden";
+    if(!formData.phone||formData.phone.length<9)e.phone="Teléfono inválido";
+    if(formData.phone!==formData.phone2)e.phone2="Los teléfonos no coinciden";
+    return e;
+  };
+
+  const handleSubmit=async()=>{
+    if(selected.size===0){showToast("⚠️ Selecciona al menos un número");return;}
+    const errs=validate();setFormErrors(errs);
+    if(Object.keys(errs).length){showToast("⚠️ Revisa los campos del formulario");return;}
+    if(!selectedBank){showToast("⚠️ Selecciona un método de pago");return;}
+    if(!voucherFile){showToast("⚠️ Sube el comprobante de pago");return;}
+    if(!accepted){showToast("⚠️ Debes aceptar los términos");return;}
+    setLoading(true);
+    await new Promise(r=>setTimeout(r,1800));
+    const id=genID();
+    const newP={id,nombre:formData.nombre,rut:formData.rut,email:formData.email,phone:formData.phone,instagram:formData.instagram||"",numbers:[...selected],bank:selectedBank,status:"pending",createdAt:new Date().toLocaleString("es-CL")};
+    setOccupiedSave(prev=>{const n=new Set(prev);selected.forEach(x=>n.add(x));return n;});
+    setParticipants(prev=>[newP,...prev]);
+    setBankTransfers(prev=>({...prev,[selectedBank]:(prev[selectedBank]||0)+1}));
+    setLoading(false);setSuccessID(id);setPage("success");
+  };
+
+  const handleAdminLogin=()=>{
+    if(adminPwd===PASS){setAdminAuth(true);setShowAdminLogin(false);setShowAdmin(true);}
+    else showToast("❌ Contraseña incorrecta");
+  };
+
+  const reset=()=>{setPage("home");setSelected(new Set());setFormData({});setVoucherFile(null);setAccepted(false);setSelectedBank(null);setSuccessID(null);};
+
+  if(page==="success")return <Success id={successID} numbers={selected} onReset={reset}/>;
+
+  return(
+    <>
+      <Navbar onAdmin={()=>adminAuth?setShowAdmin(true):setShowAdminLogin(true)}/>
+      {showAdminLogin&&(
+        <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.85)",zIndex:9998,display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
+          <div className="cardg" style={{padding:28,width:"100%",maxWidth:340,textAlign:"center"}}>
+            <h2 style={{fontFamily:"var(--serif)",fontSize:22,fontWeight:900,marginBottom:6}}>Panel Admin</h2>
+            <p style={{color:"#666",fontSize:12,marginBottom:20}}>Ingresa la contraseña</p>
+            <input type="password" className="inp" placeholder="Contraseña" value={adminPwd} onChange={e=>setAdminPwd(e.target.value)} onKeyDown={e=>e.key==="Enter"&&handleAdminLogin()} style={{marginBottom:14}}/>
+            <div style={{display:"flex",gap:8}}>
+              <button className="bgh" onClick={()=>setShowAdminLogin(false)} style={{flex:1,padding:11,fontSize:12}}>Cancelar</button>
+              <button className="bg" onClick={handleAdminLogin} style={{flex:1,padding:11,fontSize:12}}>Entrar</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {showAdmin&&adminAuth&&<Admin participants={participants} bankTransfers={bankTransfers} onApprove={id=>setParticipants(prev=>prev.map(p=>p.id===id?{...p,status:"approved"}:p))} onReject={id=>{const p=participants.find(x=>x.id===id);if(p){setOccupiedSave(prev=>{const n=new Set(prev);p.numbers.forEach(x=>n.delete(x));return n;});setParticipants(prev=>prev.map(x=>x.id===id?{...x,status:"rejected"}:x));}}} onResetBank={key=>setBankTransfers(prev=>({...prev,[key]:0}))} onClose={()=>setShowAdmin(false)}/>}
+      <main>
+        <Hero time={time}/>
+        <Progress count={occupied.size}/>
+        <HowItWorks/>
+        <Numbers occupied={occupied} selected={selected} onToggle={toggleNumber}/>
+        {selected.size>0&&(
+          <>
+            <Form data={formData} setData={setFormData} errors={formErrors}/>
+            <Payment selected={selected} bankTransfers={bankTransfers} selectedBank={selectedBank} setSelectedBank={setSelectedBank}/>
+            <Voucher file={voucherFile} setFile={setVoucherFile}/>
+            <Confirm accepted={accepted} setAccepted={setAccepted} onSubmit={handleSubmit} loading={loading}/>
+          </>
+        )}
+        <Bases/>
+      </main>
+      <footer style={{borderTop:"1px solid #1a1a1a",padding:"36px 20px",textAlign:"center",background:"#060606"}}>
+        <div style={{fontFamily:"var(--serif)",fontSize:20,fontWeight:900,marginBottom:6}}><span className="gt">Rifa</span><span style={{color:"#333"}}>Phone</span></div>
+        <p style={{color:"#444",fontSize:11,marginBottom:14}}>© 2026 RifaPhone · Todos los derechos reservados</p>
+        <div style={{display:"flex",gap:20,justifyContent:"center",flexWrap:"wrap"}}>
+          <a href="#bases" style={{color:"#555",fontSize:11,textDecoration:"none"}}>Bases legales</a>
+          <a href="https://instagram.com/rifaphone.cl" target="_blank" style={{color:"#E1306C",fontSize:11,textDecoration:"none"}}>@rifaphone.cl</a>
+          <a href="mailto:fabianavasquez.1314@gmail.com" style={{color:"#555",fontSize:11,textDecoration:"none"}}>Contacto</a>
+        </div>
+      </footer>
+      <a href="https://wa.me/56957549089?text=Hola,%20quiero%20participar%20en%20RifaPhone" target="_blank" className="wa">💬</a>
+      {toast&&<Toast msg={toast} onClose={()=>setToast(null)}/>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
